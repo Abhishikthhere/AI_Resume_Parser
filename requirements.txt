@@ -1,0 +1,3 @@
+flask
+docx2txt
+pdfminer.six

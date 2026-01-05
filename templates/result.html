@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Parsed Resume</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f9fafb;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 700px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #1d4ed8;
+        }
+
+        .section {
+            margin-top: 20px;
+        }
+
+        .section h3 {
+            color: #2563eb;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #c7d2fe;
+            padding-bottom: 5px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        ul li {
+            margin-bottom: 5px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            background: #6366f1;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .back-btn:hover {
+            background: #4f46e5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Parsed Resume Data</h2>
+
+        <div class="section">
+            <h3>Basic Info</h3>
+            <p><strong>Name:</strong> {{ result.Name }}</p>
+            <p><strong>Email:</strong> {{ result.Email[0] if result.Email else 'N/A' }}</p>
+            <p><strong>Phone:</strong> {{ result.Phone[0] if result.Phone else 'N/A' }}</p>
+        </div>
+
+        <div class="section">
+            <h3>Skills</h3>
+            <ul>
+                {% for skill in result.Skills %}
+                    <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3>Education</h3>
+            <ul>
+                {% for edu in result.Education %}
+                    <li>{{ edu }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3>Projects</h3>
+            <ul>
+                {% for project in result.Projects %}
+                    <li>{{ project }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <a href="/" class="back-btn">← Upload Another</a>
+    </div>
+</body>
+</html>
